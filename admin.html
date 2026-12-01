@@ -1,0 +1,73 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marina Lovers · Socios</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f1f3d">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Socios">
+<link rel="manifest" href="admin.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f1f3d;color:#f3ead7;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+h1{font-size:20px;margin:0;color:#d9b45a}h1 i{font-weight:400}
+#login{max-width:380px;margin:0 auto;padding:60px 20px;text-align:center}
+input,select{width:100%;padding:14px;font-size:17px;border-radius:12px;border:2px solid #2b4a87;background:#16294d;color:#fff}
+#pin{text-align:center;font-size:22px;border-color:#d9b45a;margin:14px 0}
+button{background:#d9b45a;color:#0f1f3d;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:700;cursor:pointer}
+#go{width:100%}#err{color:#ff9d94;min-height:22px;font-size:14px}
+#app{display:none;max-width:760px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;padding:6px 0 12px}
+.lnk{background:none;color:#d9b45a;font-size:14px;padding:8px;font-weight:500}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.k{background:#16294d;border-radius:14px;padding:12px 8px;text-align:center}.k b{display:block;font-size:26px;color:#5ed3c9}.k span{font-size:12px;opacity:.8}
+#q{margin-bottom:10px}
+.ch{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}.ch button{flex:none;background:#16294d;color:#f3ead7;padding:9px 14px;font-size:14px;font-weight:600;border:1px solid #2b4a87}.ch button.on{background:#5ed3c9;color:#0f1f3d;border-color:#5ed3c9}
+#cnt{font-size:13px;opacity:.7;margin:2px 2px 8px}
+.m{background:#16294d;border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.m .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.m .n{font-weight:700;font-size:16px}.m .c{font-size:13px;color:#5ed3c9;font-weight:700;white-space:nowrap}
+.m .s{font-size:13px;opacity:.8;margin-top:3px;word-break:break-all}
+.m .r{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:12px;padding:3px 9px;border-radius:20px;background:#0f1f3d;border:1px solid #2b4a87}.tag.g{border-color:#d9b45a;color:#d9b45a}.tag.v{border-color:#5ed3c9;color:#5ed3c9}
+.m .a{display:none;gap:8px;margin-top:10px}.m.open .a{display:flex;flex-wrap:wrap}
+.m .a a{background:#0f1f3d;border:1px solid #5ed3c9;color:#5ed3c9;text-decoration:none;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600}
+.det{display:none;margin-top:8px;font-size:13px;line-height:1.6;opacity:.9}.m.open .det{display:block}
+#exp{width:100%;margin-top:14px;background:#16294d;color:#d9b45a;border:1px solid #d9b45a}
+</style></head><body>
+<div id="login"><h1>Marina <i>Lovers</i></h1><p style="opacity:.8">Panel de administración</p>
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN de administración" autocomplete="off"><button id="go">Entrar</button><p id="err"></p>
+<p style="font-size:12px;opacity:.6">Solo hay que ponerlo una vez en este dispositivo.</p></div>
+<div id="app"><header><h1>Marina <i>Lovers</i> · socios</h1><button class="lnk" id="out">Salir</button></header>
+<div class="kp"><div class="k"><b id="k1">–</b><span>socios</span></div><div class="k"><b id="k2">–</b><span>nuevos 7 días</span></div><div class="k"><b id="k3">–</b><span>visitas 30 días</span></div></div>
+<input id="q" type="search" placeholder="Buscar por nombre, email, teléfono o ML-0001">
+<div class="ch" id="ch"></div><div id="cnt"></div><div id="list"></div>
+<button id="exp">Descargar lista (CSV)</button></div>
+<script>
+const API='https://bewchtpixasdqlqhnovd.supabase.co/functions/v1/socios-admin';
+const $=s=>document.querySelector(s);let PIN='',ALL=[],F='todos';
+const ERR={pin:'PIN incorrecto',permiso:'Ese PIN no es de administración',bloqueado:'Demasiados intentos, espera unos minutos',red:'Sin conexión',servidor:'Error del servidor'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function call(b){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:PIN,...b})});return await r.json()}catch(e){return{ok:false,error:'red'}}}
+const fd=d=>d?new Date(d).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Europe/Madrid'}):'';
+const mes=new Date().getMonth()+1;
+const cumple=m=>{const b=String(m.birthday||'');return b.length>=7&&parseInt(b.slice(5,7),10)===mes};
+const FIL={todos:['Todos',()=>true],nuevos:['Nuevos 7 días',m=>Date.now()-new Date(m.since)<7*864e5],cumple:['Cumple este mes',cumple],premio:['Premio por canjear',m=>Math.floor(m.visits/5)>m.prizes],sin:['Sin visitas',m=>!m.visits]};
+function chips(){$('#ch').innerHTML=Object.entries(FIL).map(([k,v])=>`<button data-k="${k}" class="${k===F?'on':''}">${v[0]} (${ALL.filter(v[1]).length})</button>`).join('')}
+function draw(){const q=$('#q').value.trim().toLowerCase(),qd=q.replace(/\D/g,'');
+ const L=ALL.filter(FIL[F][1]).filter(m=>!q||[m.name,m.email,m.code].some(x=>String(x||'').toLowerCase().includes(q))||(qd.length>=3&&String(m.phone||'').replace(/\D/g,'').includes(qd)));
+ $('#cnt').textContent=L.length+' socio'+(L.length===1?'':'s');
+ $('#list').innerHTML=L.map(m=>{const tel=String(m.phone||'').replace(/[^\d+]/g,'');const wa=tel.replace(/\D/g,'');const pr=Math.floor(m.visits/5)-m.prizes;
+  return `<div class="m"><div class="t"><span class="n">${esc(m.name)}</span><span class="c">${esc(m.code)}</span></div>
+  <div class="s">${esc(m.email)}${m.phone?' · '+esc(m.phone):''}</div>
+  <div class="r"><span class="tag v">${m.visits} visita${m.visits===1?'':'s'}</span>${pr>0?'<span class="tag g">🎁 premio por canjear</span>':''}${cumple(m)?'<span class="tag g">🎂 cumple este mes</span>':''}${m.welcome?'<span class="tag">bienvenida canjeada</span>':''}</div>
+  <div class="det">Alta: ${fd(m.since)} · Última visita: ${m.last_visit?fd(m.last_visit):'ninguna'}<br>Cumpleaños: ${m.birthday?fd(m.birthday):'no indicado'} · Idioma: ${esc(m.lang||'')}<br>Premios canjeados: ${m.prizes}</div>
+  <div class="a">${tel?`<a href="tel:${esc(tel)}">Llamar</a>`:''}${wa.length>=9?`<a href="https://wa.me/${wa.length===9?'34'+wa:wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}<a href="mailto:${esc(m.email)}">Email</a></div></div>`}).join('')||'<p style="opacity:.7;text-align:center;padding:20px">Sin resultados</p>'}
+async function load(){const j=await call({action:'list'});if(!j.ok)return j;ALL=j.members;$('#k1').textContent=j.stats.socios;$('#k2').textContent=j.stats.nuevos_7d;$('#k3').textContent=j.stats.visitas_30d;chips();draw();return j}
+async function login(){PIN=$('#pin').value.trim();if(!PIN)return;$('#go').disabled=true;const j=await load();$('#go').disabled=false;
+ if(!j.ok){$('#err').textContent=ERR[j.error]||'No se pudo entrar';if(j.error==='pin'||j.error==='permiso')try{localStorage.removeItem('mlapin')}catch(e){}return}
+ try{localStorage.setItem('mlapin',PIN)}catch(e){}$('#login').style.display='none';$('#app').style.display='block'}
+$('#go').onclick=login;$('#pin').onkeydown=e=>{if(e.key==='Enter')login()};
+$('#out').onclick=()=>{try{localStorage.removeItem('mlapin')}catch(e){}location.reload()};
+$('#q').oninput=draw;
+$('#ch').onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){F=k;chips();draw()}};
+$('#list').onclick=e=>{if(e.target.closest('a'))return;const m=e.target.closest('.m');if(m)m.classList.toggle('open')};
+$('#exp').onclick=()=>{const h=['Código','Nombre','Email','Teléfono','Cumpleaños','Idioma','Alta','Visitas','Última visita','Premios canjeados'];const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const rows=ALL.slice().reverse().map(m=>[m.code,m.name,m.email,m.phone,m.birthday,m.lang,fd(m.since),m.visits,m.last_visit||'',m.prizes].map(q).join(';'));
+ const b=new Blob(['﻿'+[h.map(q).join(';')].concat(rows).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='marina-lovers-socios.csv';a.click()};
+try{const p=localStorage.getItem('mlapin');if(p){$('#pin').value=p;login()}}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
