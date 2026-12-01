@@ -10,7 +10,8 @@ input,select{width:100%;padding:14px;font-size:17px;border-radius:12px;border:2p
 #pin{text-align:center;font-size:22px;border-color:#d9b45a;margin:14px 0}
 button{background:#d9b45a;color:#0f1f3d;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:700;cursor:pointer}
 #go{width:100%}#err{color:#ff9d94;min-height:22px;font-size:14px}
-#app{display:none;max-width:760px;margin:0 auto;padding:14px 14px 40px}
+#app{display:none;max-width:1100px;margin:0 auto;padding:14px 14px 40px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}.m{margin-bottom:0!important;cursor:pointer}.hist{margin-top:6px;font-size:13px;line-height:1.7}@media(min-width:900px){.kp{max-width:640px}#q{max-width:520px}}
 header{display:flex;justify-content:space-between;align-items:center;padding:6px 0 12px}
 .lnk{background:none;color:#d9b45a;font-size:14px;padding:8px;font-weight:500}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
@@ -41,7 +42,7 @@ const API='https://bewchtpixasdqlqhnovd.supabase.co/functions/v1/socios-admin';
 const $=s=>document.querySelector(s);let PIN='',ALL=[],F='todos';
 const ERR={pin:'PIN incorrecto',permiso:'Ese PIN no es de administración',bloqueado:'Demasiados intentos, espera unos minutos',red:'Sin conexión',servidor:'Error del servidor'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function call(b){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:PIN,...b})});return await r.json()}catch(e){return{ok:false,error:'red'}}}
+async function call(b){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:PIN,need:'admin',...b})});return await r.json()}catch(e){return{ok:false,error:'red'}}}
 const fd=d=>d?new Date(d).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Europe/Madrid'}):'';
 const mes=new Date().getMonth()+1;
 const cumple=m=>{const b=String(m.birthday||'');return b.length>=7&&parseInt(b.slice(5,7),10)===mes};
@@ -51,10 +52,10 @@ function draw(){const q=$('#q').value.trim().toLowerCase(),qd=q.replace(/\D/g,''
  const L=ALL.filter(FIL[F][1]).filter(m=>!q||[m.name,m.email,m.code].some(x=>String(x||'').toLowerCase().includes(q))||(qd.length>=3&&String(m.phone||'').replace(/\D/g,'').includes(qd)));
  $('#cnt').textContent=L.length+' socio'+(L.length===1?'':'s');
  $('#list').innerHTML=L.map(m=>{const tel=String(m.phone||'').replace(/[^\d+]/g,'');const wa=tel.replace(/\D/g,'');const pr=Math.floor(m.visits/5)-m.prizes;
-  return `<div class="m"><div class="t"><span class="n">${esc(m.name)}</span><span class="c">${esc(m.code)}</span></div>
+  return `<div class="m" data-n="${m.n}"><div class="t"><span class="n">${esc(m.name)}</span><span class="c">${esc(m.code)}</span></div>
   <div class="s">${esc(m.email)}${m.phone?' · '+esc(m.phone):''}</div>
   <div class="r"><span class="tag v">${m.visits} visita${m.visits===1?'':'s'}</span>${pr>0?'<span class="tag g">🎁 premio por canjear</span>':''}${cumple(m)?'<span class="tag g">🎂 cumple este mes</span>':''}${m.welcome?'<span class="tag">bienvenida canjeada</span>':''}</div>
-  <div class="det">Alta: ${fd(m.since)} · Última visita: ${m.last_visit?fd(m.last_visit):'ninguna'}<br>Cumpleaños: ${m.birthday?fd(m.birthday):'no indicado'} · Idioma: ${esc(m.lang||'')}<br>Premios canjeados: ${m.prizes}</div>
+  <div class="det">Alta: ${fd(m.since)} · Última visita: ${m.last_visit?fd(m.last_visit):'ninguna'}<br>Cumpleaños: ${m.birthday?fd(m.birthday):'no indicado'} · Idioma: ${esc(m.lang||'')}<br>Premios canjeados: ${m.prizes}<div class="hist">Cargando visitas…</div></div>
   <div class="a">${tel?`<a href="tel:${esc(tel)}">Llamar</a>`:''}${wa.length>=9?`<a href="https://wa.me/${wa.length===9?'34'+wa:wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}<a href="mailto:${esc(m.email)}">Email</a></div></div>`}).join('')||'<p style="opacity:.7;text-align:center;padding:20px">Sin resultados</p>'}
 async function load(){const j=await call({action:'list'});if(!j.ok)return j;ALL=j.members;$('#k1').textContent=j.stats.socios;$('#k2').textContent=j.stats.nuevos_7d;$('#k3').textContent=j.stats.visitas_30d;chips();draw();return j}
 async function login(){PIN=$('#pin').value.trim();if(!PIN)return;$('#go').disabled=true;const j=await load();$('#go').disabled=false;
@@ -64,7 +65,10 @@ $('#go').onclick=login;$('#pin').onkeydown=e=>{if(e.key==='Enter')login()};
 $('#out').onclick=()=>{try{localStorage.removeItem('mlapin')}catch(e){}location.reload()};
 $('#q').oninput=draw;
 $('#ch').onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){F=k;chips();draw()}};
-$('#list').onclick=e=>{if(e.target.closest('a'))return;const m=e.target.closest('.m');if(m)m.classList.toggle('open')};
+const BN={bienvenida:'Premio de bienvenida',cumple:'Detalle de cumpleaños',premio:'Premio de fidelidad'};
+$('#list').onclick=async e=>{if(e.target.closest('a'))return;const m=e.target.closest('.m');if(!m)return;m.classList.toggle('open');const h=m.querySelector('.hist');
+ if(m.classList.contains('open')&&h&&!h.dataset.ok){const j=await call({action:'detail',n:m.dataset.n});if(!j.ok){h.textContent='No se pudo cargar el historial';return}h.dataset.ok=1;
+  h.innerHTML='<b>Visitas:</b> '+(j.visits.length?j.visits.map(v=>fd(v.d)).join(' · '):'ninguna')+(j.redemptions.length?'<br><b>Canjes:</b> '+j.redemptions.map(r=>(BN[r.b]||esc(r.b))+' ('+fd(r.at)+')').join(' · '):'')}};
 $('#exp').onclick=()=>{const h=['Código','Nombre','Email','Teléfono','Cumpleaños','Idioma','Alta','Visitas','Última visita','Premios canjeados'];const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
  const rows=ALL.slice().reverse().map(m=>[m.code,m.name,m.email,m.phone,m.birthday,m.lang,fd(m.since),m.visits,m.last_visit||'',m.prizes].map(q).join(';'));
  const b=new Blob(['﻿'+[h.map(q).join(';')].concat(rows).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='marina-lovers-socios.csv';a.click()};
