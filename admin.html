@@ -28,15 +28,34 @@ header{display:flex;justify-content:space-between;align-items:center;padding:6px
 .m .a a{background:#0f1f3d;border:1px solid #5ed3c9;color:#5ed3c9;text-decoration:none;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600}
 .det{display:none;margin-top:8px;font-size:13px;line-height:1.6;opacity:.9}.m.open .det{display:block}
 #exp{width:100%;margin-top:14px;background:#16294d;color:#d9b45a;border:1px solid #d9b45a}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;background:#16294d;color:#f3ead7;border:1px solid #2b4a87;font-size:15px}.tabs button.on{background:#d9b45a;color:#0f1f3d;border-color:#d9b45a}
+textarea{width:100%;padding:12px;font:inherit;font-size:16px;border-radius:12px;border:2px solid #2b4a87;background:#16294d;color:#fff;min-height:110px;resize:vertical}
+.f{background:#16294d;border-radius:14px;padding:14px;margin-bottom:14px}.f label{display:block;font-size:13px;opacity:.8;margin:10px 0 4px}.f label:first-child{margin-top:0}
+.f .ck{display:flex;align-items:center;gap:10px;font-size:15px;opacity:1;margin:12px 0 0}.f .ck input{width:22px;height:22px;flex:none}
+.f .bt{display:flex;gap:8px;margin-top:14px}.f .bt button{flex:1}.f .bt .sec{background:#0f1f3d;color:#f3ead7;border:1px solid #2b4a87}
+.nv{background:#16294d;border-radius:14px;padding:12px 14px;margin-bottom:8px}.nv .n{font-weight:700;font-size:16px}.nv .b{font-size:14px;opacity:.85;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.nv .a{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.nv .a button{background:#0f1f3d;color:#5ed3c9;border:1px solid #5ed3c9;padding:9px 14px;font-size:14px;font-weight:600}.nv .a .del{color:#ff9d94;border-color:#ff9d94}
+#nmsg{font-size:14px;min-height:20px;margin-top:8px;color:#5ed3c9}
 </style></head><body>
 <div id="login"><h1>Marina <i>Lovers</i></h1><p style="opacity:.8">Panel de administración</p>
 <input id="pin" type="password" placeholder="PIN de administración" autocomplete="off"><button id="go">Entrar</button><p id="err"></p>
 <p style="font-size:12px;opacity:.6">Solo hay que ponerlo una vez en este dispositivo.</p></div>
 <div id="app"><header><h1>Marina <i>Lovers</i> · socios</h1><button class="lnk" id="out">Salir</button></header>
-<div class="kp"><div class="k"><b id="k1">–</b><span>socios</span></div><div class="k"><b id="k2">–</b><span>nuevos 7 días</span></div><div class="k"><b id="k3">–</b><span>visitas 30 días</span></div></div>
+<div class="tabs"><button id="tS" class="on">Socios</button><button id="tN">Novedades</button></div>
+<div id="vs"><div class="kp"><div class="k"><b id="k1">–</b><span>socios</span></div><div class="k"><b id="k2">–</b><span>nuevos 7 días</span></div><div class="k"><b id="k3">–</b><span>visitas 30 días</span></div></div>
 <input id="q" type="search" placeholder="Buscar por nombre, email, teléfono o ML-0001">
 <div class="ch" id="ch"></div><div id="cnt"></div><div id="list"></div>
 <button id="exp">Descargar lista (CSV)</button></div>
+<div id="vn" style="display:none">
+<p style="opacity:.8;font-size:14px;margin:0 0 12px">Lo que escribas aquí lo ven todos los socios en su tarjeta, con la marca «Nuevo». No se envía nada al correo ni al móvil.</p>
+<div class="f"><input type="hidden" id="nid">
+<label for="nt">Título</label><input id="nt" maxlength="120" placeholder="Ej.: Este viernes, arroz del señoret">
+<label for="nb">Texto (opcional)</label><textarea id="nb" maxlength="1500" placeholder="Cuéntales la novedad en pocas líneas"></textarea>
+<label for="ne">Ocultar automáticamente después del (opcional)</label><input id="ne" type="date">
+<label class="ck"><input type="checkbox" id="np"> Fijar arriba (aparece la primera)</label>
+<label class="ck"><input type="checkbox" id="npub" checked> Visible para los socios</label>
+<div class="bt"><button id="nsave">Publicar</button><button class="sec" id="ncan" style="display:none">Cancelar</button></div><div id="nmsg"></div></div>
+<div id="nlist"></div></div></div>
 <script>
 const API='https://bewchtpixasdqlqhnovd.supabase.co/functions/v1/socios-admin';
 const $=s=>document.querySelector(s);let PIN='',ALL=[],F='todos';
@@ -64,6 +83,22 @@ async function login(){PIN=$('#pin').value.trim();if(!PIN)return;$('#go').disabl
 $('#go').onclick=login;$('#pin').onkeydown=e=>{if(e.key==='Enter')login()};
 $('#out').onclick=()=>{try{localStorage.removeItem('mlapin')}catch(e){}location.reload()};
 $('#q').oninput=draw;
+// ---------- Novedades ----------
+let NW=[];const NE={titulo:'Pon un título',fecha:'Fecha no válida',permiso:'Ese PIN no es de administración',red:'Sin conexión',servidor:'Error del servidor'};
+function tab(n){$('#vs').style.display=n?'none':'block';$('#vn').style.display=n?'block':'none';$('#tS').classList.toggle('on',!n);$('#tN').classList.toggle('on',!!n);if(n)loadNews()}
+$('#tS').onclick=()=>tab(0);$('#tN').onclick=()=>tab(1);
+function nform(n){$('#nid').value=n?n.id:'';$('#nt').value=n?n.title:'';$('#nb').value=n?n.body:'';$('#ne').value=n&&n.expires_at?new Date(n.expires_at).toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'}):'';$('#np').checked=!!(n&&n.pinned);$('#npub').checked=n?n.published:true;$('#nsave').textContent=n?'Guardar cambios':'Publicar';$('#ncan').style.display=n?'block':'none';$('#nmsg').textContent=''}
+function ndraw(){$('#nlist').innerHTML=NW.map(n=>`<div class="nv" data-id="${n.id}"><div class="n">${n.pinned?'📌 ':''}${esc(n.title)}</div><div class="s" style="font-size:12px;opacity:.7;margin-top:3px">${fd(n.created_at)}${n.published?'':' · <b style="color:#ff9d94">OCULTA</b>'}${n.expires_at?' · hasta '+fd(n.expires_at):''}</div>${n.body?`<div class="b">${esc(n.body)}</div>`:''}
+ <div class="a"><button data-a="ed">Editar</button><button data-a="vis">${n.published?'Ocultar':'Mostrar'}</button><button class="del" data-a="del">Borrar</button></div></div>`).join('')||'<p style="opacity:.7;text-align:center;padding:16px">Aún no hay novedades.</p>'}
+async function loadNews(){const j=await call({action:'news_list'});if(j.ok){NW=j.news;ndraw()}else $('#nmsg').textContent=NE[j.error]||'No se pudieron cargar'}
+async function nsave(extra){const b={action:'news_save',id:$('#nid').value||undefined,title:$('#nt').value,body:$('#nb').value,expires:$('#ne').value,pinned:$('#np').checked,published:$('#npub').checked,...(extra||{})};
+ const j=await call(b);if(!j.ok){$('#nmsg').textContent=NE[j.error]||'No se pudo guardar';return false}return true}
+$('#nsave').onclick=async()=>{$('#nsave').disabled=true;const ok=await nsave();$('#nsave').disabled=false;if(ok){nform(null);$('#nmsg').textContent='Guardado. Ya lo ven los socios.';loadNews()}};
+$('#ncan').onclick=()=>nform(null);
+$('#nlist').onclick=async e=>{const bt=e.target.closest('button');if(!bt)return;const id=bt.closest('.nv').dataset.id,n=NW.find(x=>x.id===id);if(!n)return;
+ if(bt.dataset.a==='ed'){nform(n);window.scrollTo({top:0,behavior:'smooth'})}
+ else if(bt.dataset.a==='vis'){const j=await call({action:'news_save',id:n.id,title:n.title,body:n.body,pinned:n.pinned,published:!n.published,expires:n.expires_at?new Date(n.expires_at).toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'}):''});if(j.ok)loadNews();else $('#nmsg').textContent=NE[j.error]||'Error'}
+ else if(bt.dataset.a==='del'){if(!confirm('¿Borrar esta novedad? No se puede deshacer.'))return;const j=await call({action:'news_delete',id:n.id});if(j.ok)loadNews();else $('#nmsg').textContent=NE[j.error]||'Error'}};
 $('#ch').onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){F=k;chips();draw()}};
 const BN={bienvenida:'Premio de bienvenida',cumple:'Detalle de cumpleaños',premio:'Premio de fidelidad'};
 $('#list').onclick=async e=>{if(e.target.closest('a'))return;const m=e.target.closest('.m');if(!m)return;m.classList.toggle('open');const h=m.querySelector('.hist');

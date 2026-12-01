@@ -57,6 +57,18 @@ h2{font-family:'Alegreya',Georgia,serif;font-style:italic;font-weight:500;font-s
 .demo button.on{background:var(--gold);color:#0f1f3d;border-color:var(--gold);font-weight:700}
 .err{text-align:center;padding:40px 10px;font-size:17px;line-height:1.5}
 .upd{text-align:center;font-size:11px;color:#7f96c4;margin-top:10px}
+.news{padding:6px 16px}
+.nw{padding:12px 0;border-top:1px solid #2b4a87}.nw:first-child{border-top:0}
+.nt{font-weight:700;font-size:17px;line-height:1.3}
+.new{display:inline-block;margin-left:8px;background:var(--coral);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:20px;vertical-align:middle}
+.nb{font-size:15px;line-height:1.5;color:#e8eefc;margin-top:5px}
+.nd{font-size:11px;color:var(--soft);margin-top:6px}
+.inst{text-align:center}
+.inst .it{font-family:'Alegreya',Georgia,serif;font-size:20px;font-weight:700;margin-bottom:4px}
+.inst .is{font-size:14px;color:var(--soft);line-height:1.45}
+.inst button{margin-top:12px;background:var(--gold);color:#0f1f3d;border:0;border-radius:30px;padding:14px 26px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.inst ol{text-align:left;margin:12px 0 0;padding-left:22px;font-size:15px;line-height:1.7;color:#e8eefc}
+.inst ol svg{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style></head>
 <body><div class="wrap" id="app"><div class="brand">Marina <i>Lovers</i></div><div class="err" id="load">Cargando tu tarjeta…</div></div>
 <script>
@@ -1681,6 +1693,22 @@ const Q=new URLSearchParams(location.search);
 let CODE=(Q.get('c')||'').toUpperCase(), KEY=Q.get('k')||'';
 try{if(CODE&&KEY)localStorage.setItem('ml',JSON.stringify({c:CODE,k:KEY}));else{const s=JSON.parse(localStorage.getItem('ml')||'null');if(s&&s.c&&s.k){CODE=s.c;KEY=s.k}}}catch(e){}
 let DEMO=Q.has('demo')?Math.max(0,parseInt(Q.get('demo'),10)||0):(CODE&&KEY?null:1);
+const NAPI='https://bewchtpixasdqlqhnovd.supabase.co/functions/v1/socios-news';
+let NEWS=[],NSEEN=0,DP=null;
+try{NSEEN=parseInt(localStorage.getItem('mlnews')||'0',10)||0}catch(e){}
+// App instalable: el icono de la pantalla de inicio abre directamente la tarjeta de este socio.
+(function(){try{
+  if(!CODE||!KEY||DEMO!==null)return;
+  const base=location.origin+location.pathname.replace(/[^\/]*$/,'');
+  const m={name:'Marina Lovers',short_name:'Marina Lovers',id:location.origin+location.pathname,
+    start_url:location.origin+location.pathname+'?c='+encodeURIComponent(CODE)+'&k='+encodeURIComponent(KEY),
+    scope:base,display:'standalone',background_color:'#0f1f3d',theme_color:'#0f1f3d',
+    icons:[{src:base+'icon-lovers.png',sizes:'512x512',type:'image/png',purpose:'any'}]};
+  const l=document.createElement('link');l.rel='manifest';
+  l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
+  document.head.appendChild(l);
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}catch(e){}})();
 const EVERY=5,LABEL='Arroz gratis para 2';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1720,14 +1748,40 @@ function render(d){
   const demo=DEMO!==null?'<div class="demo">Vista de prueba con datos ficticios<br>'+[0,1,3,4,5,7,10].map(n=>'<button class="'+(n===DEMO?'on':'')+'" onclick="setDemo('+n+')">'+n+' visita'+(n===1?'':'s')+'</button>').join('')+'</div>':'';
   $('#app').innerHTML=demo+
   '<div class="tj"><img src="tarjeta-base.png" alt="Tarjeta Marina Lovers"><div class="tn" id="tn"></div><div class="tc">'+esc(d.code)+'</div><div class="td">Desde '+esc(since.toUpperCase().replace('.',''))+'</div><div class="tq">'+qrSvg(link)+'</div></div>'+
-  '<h2>Tu premio</h2><div class="panel"><div class="cap" style="margin:0 0 6px;text-align:left">Cada '+r.every+' visitas, <b style="color:var(--cream)">'+esc(r.label.toLowerCase())+'</b> de regalo</div>'+
+  newsHtml()+'<h2>Tu premio</h2><div class="panel"><div class="cap" style="margin:0 0 6px;text-align:left">Cada '+r.every+' visitas, <b style="color:var(--cream)">'+esc(r.label.toLowerCase())+'</b> de regalo</div>'+
   '<div class="rice">'+hearts+'</div><div class="big">'+falta+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'+prize+'</div>'+
   '<h2>Tu QR</h2><div class="panel"><div class="qr">'+qrSvg(link)+'</div><div class="cap">Enséñalo al llegar y registramos tu visita</div></div>'+
   '<h2>Tus ventajas</h2><div class="panel" style="padding:6px 16px">'+ben+'</div>'+hist+
+  '<div id="inst"></div>'+
   '<div class="foot">Arrocería La Marina<br>Camí del Palasiet, 31 · Benidorm<br>¿Alergias o intolerancias? Avisa a tu camarero.</div>'+
   '<div class="upd" id="upd"></div>';
-  fitName(d.name);stamp();
+  fitName(d.name);stamp();fillInst();markSeen();
 }
+function newsHtml(){
+  if(!NEWS.length)return '';
+  return '<h2>Novedades</h2><div class="panel news">'+NEWS.map(n=>{
+    const nw=new Date(n.created_at).getTime()>NSEEN;
+    return '<div class="nw"><div class="nt">'+(n.pinned?'📌 ':'')+esc(n.title)+(nw?'<span class="new">Nuevo</span>':'')+'</div>'+
+      (n.body?'<div class="nb">'+esc(n.body).replace(/\n/g,'<br>')+'</div>':'')+
+      '<div class="nd">'+fdate(String(n.created_at).slice(0,10))+'</div></div>'}).join('')+'</div>';
+}
+let seenSet=false;
+function markSeen(){if(seenSet||!NEWS.length||DEMO!==null)return;seenSet=true;setTimeout(()=>{try{localStorage.setItem('mlnews',String(Date.now()))}catch(e){}},4000)}
+const ISIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const SHARE='<svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+function fillInst(){
+  const el=$('#inst');if(!el)return;
+  if(STANDALONE||DEMO!==null&&!Q.has('demo')){el.innerHTML='';return}
+  let h='';
+  if(DP){h='<button onclick="doInstall()">Guardar en mi móvil</button>'}
+  else if(ISIOS){h='<ol><li>Toca el botón <b>Compartir</b> '+SHARE+' (abajo en Safari)</li><li>Elige <b>Añadir a pantalla de inicio</b></li><li>Pulsa <b>Añadir</b></li></ol>'}
+  else{h='<div class="is" style="margin-top:8px">En el menú del navegador (los tres puntos) pulsa <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</div>'}
+  el.innerHTML='<h2>Llévala siempre contigo</h2><div class="panel inst"><div class="it">Guárdala en tu móvil</div><div class="is">Tendrás el icono de Marina Lovers en tu pantalla y tu tarjeta a un toque, sin buscar el correo.</div>'+h+'</div>';
+}
+async function doInstall(){if(!DP)return;DP.prompt();try{await DP.userChoice}catch(e){}DP=null;fillInst()}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;fillInst()});
+window.addEventListener('appinstalled',()=>{DP=null;fillInst()});
 function fitName(full){
   const el=$('#tn'),box=$('.tj');if(!el||!box)return;
   const p=String(full).trim().split(/\s+/),a=p[0]||'',b=p.slice(1).join(' ');
@@ -1737,14 +1791,18 @@ function fitName(full){
     if(w>max){const k=max/w;el.style.fontSize=(12.9*k)+'cqw';el.style.lineHeight=(9.5*k)+'cqw';el.style.top=(23.7-9.38*k)+'cqw'}};
   apply();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(apply);
 }
-function setDemo(n){DEMO=n;render(demoData(n));window.scrollTo({top:0})}
+function demoNews(){NEWS=[{title:'Este viernes, arroz del señoret',body:'Para nuestros Marina Lovers: reserva tu mesa antes del jueves.\nTe esperamos.',pinned:true,created_at:new Date().toISOString()}]}
+function setDemo(n){DEMO=n;demoNews();render(demoData(n));window.scrollTo({top:0})}
 let last=0;
 function stamp(){last=Date.now();const u=$('#upd');if(u&&DEMO===null)u.textContent='Actualizado ahora · se refresca solo'}
 async function load(first){
-  if(DEMO!==null){render(demoData(DEMO));return}
+  if(DEMO!==null){demoNews();render(demoData(DEMO));return}
   try{
-    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'me',code:CODE,key:KEY})});
+    const body=JSON.stringify({action:'me',code:CODE,key:KEY});
+    const [res,nres]=await Promise.all([fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body}),
+      fetch(NAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:CODE,key:KEY})}).catch(()=>null)]);
     const d=await res.json();
+    try{const nj=nres?await nres.json():null;NEWS=nj&&nj.ok?nj.news:[]}catch(e){NEWS=[]}
     if(!d.ok){if(first)$('#app').innerHTML='<div class="brand">Marina <i>Lovers</i></div><div class="err">Este enlace no es válido.<br><span style="color:var(--soft);font-size:15px">Abre el QR de tu correo de bienvenida.</span></div>';return}
     render(d);
   }catch(e){if(first)$('#app').innerHTML='<div class="brand">Marina <i>Lovers</i></div><div class="err">No hay conexión.<br><span style="color:var(--soft);font-size:15px">Inténtalo de nuevo en un momento.</span></div>'}
