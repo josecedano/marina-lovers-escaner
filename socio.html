@@ -2,44 +2,58 @@
 <html lang="es"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f1f3d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marina Lovers"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-lovers.png"><link rel="icon" href="icon-lovers.png">
+<meta name="theme-color" content="#0a1a38"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marina Lovers"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-lovers.png"><link rel="icon" href="icon-lovers.png">
 <meta name="robots" content="noindex">
 <title>Marina Lovers · Mi tarjeta</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500;1,700&family=Anton&family=Montserrat:wght@800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#1f3b73;--gold:#5ed3c9;--coral:#f2655b;--cream:#ffffff;--bg:#0f1f3d;--soft:#9db3dd}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20CF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20CF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/source-sans-3-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20CF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--navy:#0f2347;--gold:#c9a86a;--coral:#c9a86a;--cream:#ffffff;--bg:#0a1a38;--soft:#aebbd6;--imp:Impact,Haettenschweiler,'Arial Narrow Bold','Arial Narrow',Arial,Helvetica,sans-serif}
+.lnk{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:20px;padding:10px 16px;font:600 14px 'Source Sans 3',Arial,sans-serif;margin:0 6px 8px 0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--cream);font-family:'Source Sans 3',Arial,sans-serif}
 body{min-height:100vh;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
 .wrap{max-width:440px;margin:0 auto}
-.brand{font-family:'Alegreya',Georgia,serif;font-size:26px;font-weight:700;text-align:center;margin:6px 0 16px}
+.brand{font-family:var(--imp);font-size:28px;font-weight:400;letter-spacing:.5px;text-align:center;margin:6px 0 16px}
 .brand i{font-weight:500;color:var(--gold)}
-.tj{position:relative;container-type:inline-size;width:100%;aspect-ratio:1710/950;border-radius:14px;overflow:hidden;background:#1f3b73;box-shadow:0 8px 28px rgba(0,0,0,.35)}
-.tj>img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tn{position:absolute;left:2.8cqw;top:14.3cqw;font-family:'Montserrat','Arial Black',Arial,sans-serif;font-weight:800;text-transform:uppercase;font-size:12.9cqw;line-height:9.5cqw;white-space:nowrap;letter-spacing:0}
-.tn .a{color:#5ed3c9}.tn .b{color:#fff}
-.tc{position:absolute;left:4.68cqw;top:40.8cqw;font-family:Arial,Helvetica,'Liberation Sans',sans-serif;font-weight:700;font-size:4.9cqw;line-height:1;color:#fff;white-space:nowrap}
-.td{position:absolute;left:4.68cqw;top:46.5cqw;font-family:Arial,Helvetica,'Liberation Sans',sans-serif;font-weight:700;font-size:2.05cqw;line-height:1;color:#dce6f7;white-space:nowrap;text-transform:uppercase}
-.tq{position:absolute;left:78.4cqw;top:34.5cqw;width:15.5cqw;height:15.5cqw}
+.tj{position:relative;container-type:inline-size;width:100%;background:#0f2347;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.4);padding:0 0 4.5cqw}
+.tj:before{content:"";display:block;height:.9cqw;background:#c9a86a}
+.th{display:flex;justify-content:space-between;align-items:flex-start;padding:4.5cqw 5.4cqw 0}
+.th img{display:block;width:45cqw;height:auto}
+.th .lg{font-family:var(--imp);font-size:6cqw;color:#fff;line-height:1}
+.th .lv{background:#c9a86a;color:#0f2347;font-family:var(--imp);font-size:3.2cqw;letter-spacing:.23cqw;border-radius:5cqw;padding:1.4cqw 4cqw;line-height:1.2}
+.tn{padding:5.9cqw 5.4cqw 0;font-family:var(--imp);font-weight:400;text-transform:uppercase;white-space:nowrap}
+.tn div{display:block}.tn .a{color:#c9a86a}.tn .b{color:#fff}
+.tr{display:flex;justify-content:space-between;align-items:flex-end;padding:5cqw 5.4cqw 0}
+.tn2{font-family:var(--imp);font-size:2.5cqw;letter-spacing:.45cqw;color:#c9a86a}
+.tc{font-family:var(--imp);font-size:6.4cqw;line-height:1.15;letter-spacing:.23cqw;color:#fff;white-space:nowrap}
+.td{font-weight:700;font-size:2cqw;letter-spacing:.23cqw;color:#aebbd6;text-transform:uppercase;padding-top:.7cqw}
+.tq{background:#fff;border:.45cqw solid #c9a86a;border-radius:2.7cqw;padding:1.8cqw;width:29.5cqw;height:29.5cqw;flex:none}
 .tq svg{display:block;width:100%;height:100%}
+.tf{padding:2.3cqw 5.4cqw 0}
+.tf i{display:block;height:1px;width:68%;background:#c9a86a}
+.tf span{display:block;font-family:var(--imp);font-size:3.6cqw;letter-spacing:.1cqw;color:#fff;padding-top:2cqw}
 .lbl{font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:700}
 .rice{display:flex;justify-content:space-between;gap:8px;margin:8px 0 14px}
 .rw{flex:1;text-align:center;max-width:70px}
 .r{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid #4a669e;background:#fff;transition:.4s}.r img{transition:.4s}.rw:not(.on) .r img{opacity:0}
 .r img{width:100%;height:100%;object-fit:cover;display:block}
-.rw.on .r{filter:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(94,211,201,.18)}
+.rw.on .r{filter:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,106,.25)}
 .rw.gift .r{border-style:dashed;border-color:var(--coral)}
-.rw.gift.on .r{border-style:solid;box-shadow:0 0 0 3px rgba(242,101,91,.3)}
+.rw.gift.on .r{border-style:solid;box-shadow:0 0 0 3px rgba(201,168,106,.4)}
 .rw small{display:block;margin-top:5px;font-size:11px;color:var(--soft);font-weight:600}
 .rw.on small{color:var(--cream)}.rw.gift small{color:var(--coral)}
-h2{font-family:'Alegreya',Georgia,serif;font-style:italic;font-weight:500;font-size:20px;color:#8fe3da;margin:26px 2px 8px}
-.panel{background:#17305f;border:1px solid #2b4a87;border-radius:14px;padding:16px}
+h2{font-family:var(--imp);font-weight:400;letter-spacing:.5px;font-size:21px;color:#c9a86a;margin:26px 2px 8px}
+.panel{background:#0f2347;border:1px solid #2b4a87;border-radius:14px;padding:16px}
 .big{font-size:17px;line-height:1.4}.big b{color:var(--gold)}
 .bar{height:8px;background:#22407a;border-radius:8px;margin-top:12px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#5ed3c9,#f2655b);border-radius:8px;transition:width .6s}
-.prize{margin-top:14px;background:linear-gradient(135deg,#f2655b,#f58a5b);color:#fff;border-radius:14px;padding:16px;text-align:center}
-.prize .t{font-family:'Alegreya',Georgia,serif;font-size:24px;font-weight:700;line-height:1.15}
+.bar i{display:block;height:100%;background:#c9a86a;border-radius:8px;transition:width .6s}
+.prize{margin-top:14px;background:#c9a86a;color:#0f2347;border-radius:14px;padding:16px;text-align:center}
+.prize .t{font-family:var(--imp);font-size:26px;font-weight:400;letter-spacing:.5px;line-height:1.15}
 .prize .s{font-size:14px;margin-top:6px;font-weight:600}
 .qr{background:#fff;border-radius:14px;padding:14px;display:flex;justify-content:center;margin:0 auto;width:fit-content}
 .qr svg{display:block;width:190px;height:190px}
@@ -54,19 +68,19 @@ h2{font-family:'Alegreya',Georgia,serif;font-style:italic;font-weight:500;font-s
 .foot{text-align:center;color:#7f96c4;font-size:12px;line-height:1.6;margin-top:26px}
 .demo{margin:0 0 14px;background:#22407a;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;font-size:13px;color:#e8eefc;text-align:center}
 .demo button{background:#22407a;color:var(--cream);border:1px solid #4a669e;border-radius:20px;padding:7px 12px;margin:6px 3px 0;font:inherit;font-size:13px}
-.demo button.on{background:var(--gold);color:#0f1f3d;border-color:var(--gold);font-weight:700}
+.demo button.on{background:var(--gold);color:#0f2347;border-color:var(--gold);font-weight:700}
 .err{text-align:center;padding:40px 10px;font-size:17px;line-height:1.5}
 .upd{text-align:center;font-size:11px;color:#7f96c4;margin-top:10px}
 .news{padding:6px 16px}
 .nw{padding:12px 0;border-top:1px solid #2b4a87}.nw:first-child{border-top:0}
 .nt{font-weight:700;font-size:17px;line-height:1.3}
-.new{display:inline-block;margin-left:8px;background:var(--coral);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:20px;vertical-align:middle}
+.new{display:inline-block;margin-left:8px;background:var(--gold);color:#0f2347;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:20px;vertical-align:middle}
 .nb{font-size:15px;line-height:1.5;color:#e8eefc;margin-top:5px}
 .nd{font-size:11px;color:var(--soft);margin-top:6px}
 .inst{text-align:center}
-.inst .it{font-family:'Alegreya',Georgia,serif;font-size:20px;font-weight:700;margin-bottom:4px}
+.inst .it{font-family:var(--imp);font-size:22px;font-weight:400;letter-spacing:.5px;margin-bottom:4px}
 .inst .is{font-size:14px;color:var(--soft);line-height:1.45}
-.inst button{margin-top:12px;background:var(--gold);color:#0f1f3d;border:0;border-radius:30px;padding:14px 26px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.inst button{margin-top:12px;background:var(--gold);color:#0f2347;border:0;border-radius:30px;padding:14px 26px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .inst ol{text-align:left;margin:12px 0 0;padding-left:22px;font-size:15px;line-height:1.7;color:#e8eefc}
 .inst ol svg{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style></head>
@@ -1691,7 +1705,7 @@ var qrcode = function() {
 const API='https://bewchtpixasdqlqhnovd.supabase.co/functions/v1/socios-api';
 const Q=new URLSearchParams(location.search);
 let CODE=(Q.get('c')||'').toUpperCase(), KEY=Q.get('k')||'';
-try{if(CODE&&KEY)localStorage.setItem('ml',JSON.stringify({c:CODE,k:KEY}));else{const s=JSON.parse(localStorage.getItem('ml')||'null');if(s&&s.c&&s.k){CODE=s.c;KEY=s.k}}}catch(e){}
+try{if(CODE&&KEY){localStorage.setItem('ml',JSON.stringify({c:CODE,k:KEY}));if(localStorage.getItem('ml'))history.replaceState(null,'',location.pathname+'?c='+encodeURIComponent(CODE))}else{const s=JSON.parse(localStorage.getItem('ml')||'null');if(s&&s.c&&s.k){CODE=s.c;KEY=s.k}}}catch(e){}
 let DEMO=Q.has('demo')?Math.max(0,parseInt(Q.get('demo'),10)||0):(CODE&&KEY?null:1);
 const NAPI='https://bewchtpixasdqlqhnovd.supabase.co/functions/v1/socios-news';
 let NEWS=[],NSEEN=0,DP=null;
@@ -1702,13 +1716,23 @@ try{NSEEN=parseInt(localStorage.getItem('mlnews')||'0',10)||0}catch(e){}
   const base=location.origin+location.pathname.replace(/[^\/]*$/,'');
   const m={name:'Marina Lovers',short_name:'Marina Lovers',id:location.origin+location.pathname,
     start_url:location.origin+location.pathname+'?c='+encodeURIComponent(CODE)+'&k='+encodeURIComponent(KEY),
-    scope:base,display:'standalone',background_color:'#0f1f3d',theme_color:'#0f1f3d',
+    scope:base,display:'standalone',background_color:'#0a1a38',theme_color:'#0a1a38',
     icons:[{src:base+'icon-lovers.png',sizes:'512x512',type:'image/png',purpose:'any'}]};
   const l=document.createElement('link');l.rel='manifest';
   l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
   document.head.appendChild(l);
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }catch(e){}})();
+
+const DAPI='https://bewchtpixasdqlqhnovd.supabase.co/functions/v1/socios-derechos';
+async function derechos(action){const r=await fetch(DAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:action,code:CODE,key:KEY})});return r.json()}
+async function doExport(){const m=document.getElementById('dmsg');m.textContent='Preparando tus datos…';
+  try{const d=await derechos('export');if(!d.ok)throw 0;const b=new Blob([JSON.stringify(d.data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mis-datos-marina-lovers.json';document.body.appendChild(a);a.click();a.remove();m.textContent='Listo: se ha descargado un archivo con tus datos. Avisamos al club de tu petición.'}
+  catch(e){m.textContent='No hemos podido hacerlo ahora. Escríbenos a marinalovers@arrocerialamarina.com'}}
+async function doLeave(){if(!confirm('¿Seguro que quieres darte de baja? Borraremos tus datos personales y perderás tus visitas y premios. No se puede deshacer.'))return;
+  const m=document.getElementById('dmsg');m.textContent='Tramitando tu baja…';
+  try{const d=await derechos('leave');if(!d.ok)throw 0;try{localStorage.removeItem('ml')}catch(e){}CODE='';KEY='';$('#app').innerHTML='<div class="brand">Marina <i>Lovers</i></div><div class="err">Tu baja está hecha.<br><span style="color:var(--soft);font-size:15px">Hemos borrado tus datos personales. Gracias por haber sido parte del club.</span></div>'}
+  catch(e){m.textContent='No hemos podido hacerlo ahora. Escríbenos a marinalovers@arrocerialamarina.com'}}
 const EVERY=5,LABEL='Arroz gratis para 2';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1718,7 +1742,7 @@ function demoData(n){
   const h=[];for(let i=0;i<Math.min(n,10);i++){const d=new Date(Date.now()-i*9*864e5);h.push(d.toISOString().slice(0,10))}
   return{ok:true,name:'Jose Cedano',code:'ML-0001',since:new Date(Date.now()-60*864e5).toISOString(),visits:n,last_visit:h[0]||null,
    reward:{every:EVERY,label:LABEL,in_cycle:inc,to_next:EVERY-inc,earned:earned,redeemed:0,available:avail},
-   benefits:[{key:'bienvenida',label:'Premio sorpresa de bienvenida',state:'no_hoy',note:'Solo de miércoles a viernes'},
+   benefits:[{key:'bienvenida',label:'Regalo de bienvenida',state:'no_hoy',note:'Solo de miércoles a viernes'},
              {key:'cumple',label:'Detalle de cumpleaños',state:'no_hoy',note:'Tu cumpleaños es en marzo'},
              {key:'premio',label:'Premio de fidelidad: '+LABEL,state:avail>0?'disponible':'no_hoy',note:avail>0?(avail===1?'1 premio por canjear':avail+' premios por canjear'):'Te faltan '+(EVERY-inc)+' visitas'}],
    history:h};
@@ -1732,7 +1756,7 @@ function qrSvg(text){
   const q=qrcode(0,'M');q.addData(text);q.make();
   const n=q.getModuleCount(),s=[];
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))s.push('M'+c+' '+r+'h1v1h-1z');
-  return '<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><path fill="#14265a" d="'+s.join('')+'"/></svg>';
+  return '<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><path fill="#0f2347" d="'+s.join('')+'"/></svg>';
 }
 function render(d){
   const r=d.reward,inc=r.in_cycle,avail=r.available;
@@ -1743,16 +1767,17 @@ function render(d){
   const prize=avail>0?'<div class="prize"><div class="t">¡Tienes '+(avail===1?'1 '+esc(r.label.toLowerCase()):avail+' premios: '+esc(r.label.toLowerCase()))+'!</div><div class="s">Díselo a tu camarero y enséñale esta pantalla</div></div>':'';
   const falta=avail>0&&inc===0?'Premio ganado. ¡Y tu siguiente ciclo ya empieza!':(avail>0?'Llevas <b>'+inc+'</b> de '+r.every+' para el siguiente':'Llevas <b>'+inc+'</b> de '+r.every+' · te faltan <b>'+r.to_next+'</b>');
   const pct=avail>0&&inc===0?100:Math.round(inc/r.every*100);
-  const ben=d.benefits.map(b=>'<div class="ben"><div>'+esc(b.label)+'<small>'+esc(b.note)+'</small></div><span class="pill '+esc(b.state)+'">'+(b.state==='disponible'?'Disponible':b.state==='canjeado'?'Canjeado':'No hoy')+'</span></div>').join('');
+  const ben=d.benefits.map(b=>{if(b.key==='bienvenida'){b=Object.assign({},b,{label:'Regalo de bienvenida, solo por unirte',note:b.state==='canjeado'?b.note:'Un único regalo por hacerte Marina Lover. Reclámalo en tu primera visita, de miércoles a viernes, enseñando tu tarjeta.'})}return b}).map(b=>'<div class="ben"><div>'+esc(b.label)+'<small>'+esc(b.note)+'</small></div><span class="pill '+esc(b.state)+'">'+(b.state==='disponible'?'Disponible':b.state==='canjeado'?'Canjeado':'No hoy')+'</span></div>').join('');
   const hist=(d.history&&d.history.length)?'<h2>Tus visitas</h2><div class="panel"><div class="hist">'+d.history.map(x=>'<span>'+fdate(x)+'</span>').join('')+'</div><div class="cap" style="text-align:left;margin-top:12px">Total: '+d.visits+' visita'+(d.visits===1?'':'s')+'</div></div>':'';
   const demo=DEMO!==null?'<div class="demo">Vista de prueba con datos ficticios<br>'+[0,1,3,4,5,7,10].map(n=>'<button class="'+(n===DEMO?'on':'')+'" onclick="setDemo('+n+')">'+n+' visita'+(n===1?'':'s')+'</button>').join('')+'</div>':'';
   $('#app').innerHTML=demo+
-  '<div class="tj"><img src="tarjeta-base.png" alt="Tarjeta Marina Lovers"><div class="tn" id="tn"></div><div class="tc">'+esc(d.code)+'</div><div class="td">Desde '+esc(since.toUpperCase().replace('.',''))+'</div><div class="tq">'+qrSvg(link)+'</div></div>'+
+  '<div class="tj"><div class="th"><img src="logo-marina-lovers.png" alt="Marina Lovers · comunidad arrocera" onerror="this.outerHTML=\'<div class=lg>Marina Lovers</div>\'"><div class="lv">LOVER</div></div><div class="tn" id="tn"></div><div class="tr"><div><div class="tn2">Nº LOVER</div><div class="tc">'+esc(d.code)+'</div><div class="td">Desde '+esc(since.charAt(0).toUpperCase()+since.slice(1))+'</div></div><div class="tq">'+qrSvg(link)+'</div></div><div class="tf"><i></i><span>arrocería la marina</span></div></div>'+
   newsHtml()+'<h2>Tu premio</h2><div class="panel"><div class="cap" style="margin:0 0 6px;text-align:left">Cada '+r.every+' visitas, <b style="color:var(--cream)">'+esc(r.label.toLowerCase())+'</b> de regalo</div>'+
   '<div class="rice">'+hearts+'</div><div class="big">'+falta+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'+prize+'</div>'+
   '<h2>Tu QR</h2><div class="panel"><div class="qr">'+qrSvg(link)+'</div><div class="cap">Enséñalo al llegar y registramos tu visita</div></div>'+
   '<h2>Tus ventajas</h2><div class="panel" style="padding:6px 16px">'+ben+'</div>'+hist+
   '<div id="inst"></div>'+
+  (DEMO===null?'<h2>Tus datos</h2><div class="panel"><div class="cap" style="text-align:left;margin:0 0 12px">Puedes descargar tus datos o darte de baja cuando quieras.</div><button class="lnk" onclick="doExport()">Descargar mis datos</button> <button class="lnk" onclick="doLeave()">Dar de baja mi cuenta</button><div class="cap" id="dmsg" style="text-align:left;margin-top:10px"></div></div>':'')+
   '<div class="foot">Arrocería La Marina<br>Camí del Palasiet, 31 · Benidorm<br>¿Alergias o intolerancias? Avisa a tu camarero.</div>'+
   '<div class="upd" id="upd"></div>';
   fitName(d.name);stamp();fillInst();markSeen();
@@ -1783,13 +1808,13 @@ async function doInstall(){if(!DP)return;DP.prompt();try{await DP.userChoice}cat
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;fillInst()});
 window.addEventListener('appinstalled',()=>{DP=null;fillInst()});
 function fitName(full){
-  const el=$('#tn'),box=$('.tj');if(!el||!box)return;
+  const el=$('#tn');if(!el)return;
   const p=String(full).trim().split(/\s+/),a=p[0]||'',b=p.slice(1).join(' ');
-  el.innerHTML='<div class="a">'+esc(a)+'</div>'+(b?'<div class="b">'+esc(b)+'</div>':'');
-  const apply=()=>{el.style.fontSize='';el.style.lineHeight='';el.style.top='';
-    const w=Math.max.apply(null,[].map.call(el.children,c=>c.getBoundingClientRect().width)),max=box.clientWidth*0.53;
-    if(w>max){const k=max/w;el.style.fontSize=(12.9*k)+'cqw';el.style.lineHeight=(9.5*k)+'cqw';el.style.top=(23.7-9.38*k)+'cqw'}};
-  apply();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(apply);
+  const L=Math.max(a.length,b.length,1),px=Math.max(20,Math.min(52,Math.floor(392/(L*0.56)))),sz=(px/440*100).toFixed(2)+'cqw';
+  el.innerHTML='<div class="a" style="font-size:'+sz+';line-height:'+sz+'">'+esc(a)+'</div>'+(b?'<div class="b" style="font-size:'+sz+';line-height:'+sz+'">'+esc(b)+'</div>':'');
+  const adj=()=>{const box=el.parentNode.clientWidth*0.89;let w=0;[].forEach.call(el.children,c=>{w=Math.max(w,c.scrollWidth)});
+    if(w>box){const k=box/w;[].forEach.call(el.children,c=>{const f=parseFloat(c.style.fontSize)*k;c.style.fontSize=f.toFixed(2)+'cqw';c.style.lineHeight=f.toFixed(2)+'cqw'})}};
+  adj();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{el.querySelectorAll('div').forEach(c=>{c.style.fontSize=sz;c.style.lineHeight=sz});adj()});
 }
 function demoNews(){NEWS=[{title:'Este viernes, arroz del señoret',body:'Para nuestros Marina Lovers: reserva tu mesa antes del jueves.\nTe esperamos.',pinned:true,created_at:new Date().toISOString()}]}
 function setDemo(n){DEMO=n;demoNews();render(demoData(n));window.scrollTo({top:0})}
