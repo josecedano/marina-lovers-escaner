@@ -24,8 +24,10 @@ body{min-height:100vh;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,e
 .tj:before{content:"";display:block;height:.9cqw;background:#c9a86a}
 .th{display:flex;justify-content:space-between;align-items:flex-start;padding:4.5cqw 5.4cqw 0}
 .th img{display:block;width:45cqw;height:auto}
+.th .lg{font-family:var(--imp);font-size:7.2cqw;color:#fff;line-height:1;letter-spacing:-.05cqw;white-space:nowrap}
+.th .lg b{font-weight:400}
 .th .lg .g{color:#c9a86a}
-.th .lg{font-family:var(--imp);font-size:6cqw;color:#fff;line-height:1}
+.th .lg small{display:block;font-family:'Source Sans 3',Arial,sans-serif;font-size:2.2cqw;font-weight:400;letter-spacing:.75cqw;color:#c9a86a;margin-top:1.3cqw}
 .th .lv{background:#c9a86a;color:#0f2347;font-family:var(--imp);font-size:3.2cqw;letter-spacing:.23cqw;border-radius:5cqw;padding:1.4cqw 4cqw;line-height:1.2}
 .tn{padding:5.9cqw 5.4cqw 0;font-family:var(--imp);font-weight:400;text-transform:uppercase;white-space:nowrap}
 .tn div{display:block}.tn .a{color:#c9a86a}.tn .b{color:#fff}
@@ -1772,7 +1774,7 @@ function render(d){
   const hist=(d.history&&d.history.length)?'<h2>Tus visitas</h2><div class="panel"><div class="hist">'+d.history.map(x=>'<span>'+fdate(x)+'</span>').join('')+'</div><div class="cap" style="text-align:left;margin-top:12px">Total: '+d.visits+' visita'+(d.visits===1?'':'s')+'</div></div>':'';
   const demo=DEMO!==null?'<div class="demo">Vista de prueba con datos ficticios<br>'+[0,1,3,4,5,7,10].map(n=>'<button class="'+(n===DEMO?'on':'')+'" onclick="setDemo('+n+')">'+n+' visita'+(n===1?'':'s')+'</button>').join('')+'</div>':'';
   $('#app').innerHTML=demo+
-  '<div class="tj"><div class="th"><img src="logo-marina-lovers.png" alt="Marina Lovers · comunidad arrocera" onerror="this.outerHTML=\'<div class=lg>Marina <span class=g>Lovers</span></div>\'"><div class="lv">LOVER</div></div><div class="tn" id="tn"></div><div class="tr"><div><div class="tn2">Nº LOVER</div><div class="tc">'+esc(d.code)+'</div><div class="td">Desde '+esc(since.charAt(0).toUpperCase()+since.slice(1))+'</div></div><div class="tq">'+qrSvg(link)+'</div></div><div class="tf"><i></i><span>arrocería la marina</span></div></div>'+
+  '<div class="tj"><div class="th"><div class="lg"><b>marina</b><b class="g">lovers</b><small>COMUNIDAD ARROCERA</small></div><div class="lv">LOVER</div></div><div class="tn" id="tn"></div><div class="tr"><div><div class="tn2">Nº LOVER</div><div class="tc">'+esc(d.code)+'</div><div class="td">Desde '+esc(since.charAt(0).toUpperCase()+since.slice(1))+'</div></div><div class="tq">'+qrSvg(link)+'</div></div><div class="tf"><i></i><span>arrocería la marina</span></div></div>'+
   newsHtml()+'<h2>Tu premio</h2><div class="panel"><div class="cap" style="margin:0 0 6px;text-align:left">Cada '+r.every+' visitas, <b style="color:var(--cream)">'+esc(r.label.toLowerCase())+'</b> de regalo</div>'+
   '<div class="rice">'+hearts+'</div><div class="big">'+falta+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'+prize+'</div>'+
   '<h2>Tu QR</h2><div class="panel"><div class="qr">'+qrSvg(link)+'</div><div class="cap">Enséñalo al llegar y registramos tu visita</div></div>'+
