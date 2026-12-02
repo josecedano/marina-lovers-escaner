@@ -1775,10 +1775,10 @@ function render(d){
   const demo=DEMO!==null?'<div class="demo">Vista de prueba con datos ficticios<br>'+[0,1,3,4,5,7,10].map(n=>'<button class="'+(n===DEMO?'on':'')+'" onclick="setDemo('+n+')">'+n+' visita'+(n===1?'':'s')+'</button>').join('')+'</div>':'';
   $('#app').innerHTML=demo+
   '<div class="tj"><div class="th"><div class="lg"><b>marina</b><b class="g">lovers</b><small>COMUNIDAD ARROCERA</small></div><div class="lv">LOVER</div></div><div class="tn" id="tn"></div><div class="tr"><div><div class="tn2">Nº LOVER</div><div class="tc">'+esc(d.code)+'</div><div class="td">Desde '+esc(since.charAt(0).toUpperCase()+since.slice(1))+'</div></div><div class="tq">'+qrSvg(link)+'</div></div><div class="tf"><i></i><span>arrocería la marina</span></div></div>'+
-  newsHtml()+'<h2>Tu premio</h2><div class="panel"><div class="cap" style="margin:0 0 6px;text-align:left">Cada '+r.every+' visitas, <b style="color:var(--cream)">'+esc(r.label.toLowerCase())+'</b> de regalo</div>'+
+  '<div class="cap" style="margin:12px 0 0">Marina Lovers, el club de Arrocería La Marina</div>'+newsHtml()+'<h2>Tu premio</h2><div class="panel"><div class="cap" style="margin:0 0 6px;text-align:left">Cada '+r.every+' visitas, <b style="color:var(--cream)">'+esc(r.label.toLowerCase())+'</b> de regalo</div>'+
   '<div class="rice">'+hearts+'</div><div class="big">'+falta+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'+prize+'</div>'+
   '<h2>Tu QR</h2><div class="panel"><div class="qr">'+qrSvg(link)+'</div><div class="cap">Enséñalo al llegar y registramos tu visita</div></div>'+
-  '<h2>Tus ventajas</h2><div class="panel" style="padding:6px 16px">'+ben+'</div>'+hist+
+  '<h2>Tus ventajas</h2><div class="panel" style="padding:6px 16px"><div class="cap" style="text-align:left;margin:10px 0 4px">Ser Marina Lover es formar parte del club de Arrocería La Marina. Cada 5 visitas, arroz gratis para 2. Regalo de bienvenida. Detalle en tu cumpleaños. Novedades antes que nadie.</div>'+ben+'</div>'+hist+
   '<div id="inst"></div>'+
   (DEMO===null?'<h2>Tus datos</h2><div class="panel"><div class="cap" style="text-align:left;margin:0 0 12px">Puedes descargar tus datos o darte de baja cuando quieras.</div><button class="lnk" onclick="doExport()">Descargar mis datos</button> <button class="lnk" onclick="doLeave()">Dar de baja mi cuenta</button><div class="cap" id="dmsg" style="text-align:left;margin-top:10px"></div></div>':'')+
   '<div class="foot">Arrocería La Marina<br>Camí del Palasiet, 31 · Benidorm<br>¿Alergias o intolerancias? Avisa a tu camarero.</div>'+
